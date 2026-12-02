@@ -1,0 +1,23 @@
+column,reason_excluded
+trip_id,identifier
+date,identifier (use month / season instead)
+truck_id,identifier (use truck attributes instead)
+block_id,identifier (use block attributes instead)
+estate,identifier
+mill_name,duplicate of mill_id
+day_of_week,replaced by is_weekend
+harvest_start_time,text; replaced by harvest_start_h
+departure_time,text; replaced by departure_h
+mill_arrival_time,text; replaced by arrival_h
+block_lat,location id
+block_lon,location id
+mill_lat,location id
+mill_lon,location id
+fuel_l,measured after the round trip
+truck_fuel_l_per_100km,not related to fruit quality
+base_yield_t_per_ha_month,overlaps palm_age / block_harvest_t
+mill_ramp_capacity_t,redundant with mill_capacity_t_per_hr
+mill_unload_min_mean,redundant with mill_id
+rejection_pct,TARGET LEAKAGE - grading outcome
+batch_rejected_flag,TARGET (classification)
+ffa_pct,TARGET (regression)

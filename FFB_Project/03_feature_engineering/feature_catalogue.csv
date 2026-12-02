@@ -1,0 +1,48 @@
+feature,type,availability,description
+road_distance_km,numeric,pre_trip,Road distance block to mill
+road_surface,categorical,pre_trip,paved / gravel / earth
+terrain,categorical,pre_trip,flat / undulating / hilly
+mill_id,categorical,pre_trip,Destination mill
+truck_capacity_t,numeric,pre_trip,Truck capacity (t)
+ffb_weight_t,numeric,pre_trip,Load weight (t)
+load_utilisation_pct,numeric,pre_trip,Load / capacity x 100
+truck_age_years,numeric,pre_trip,Truck age
+old_truck_flag,binary,pre_trip,Truck age >= 10 years
+palm_age_years,numeric,pre_trip,Palm age of block
+palm_age_group,categorical,pre_trip,young / prime / old
+block_area_ha,numeric,pre_trip,Block area
+block_harvest_t,numeric,pre_trip,Tonnes harvested by block that day
+mill_weighbridges,numeric,pre_trip,Weighbridges at mill
+mill_capacity_t_per_hr,numeric,pre_trip,Mill processing capacity
+mill_capacity_per_weighbridge,numeric,pre_trip,Capacity / weighbridges
+season_index,numeric,pre_trip,Seasonal crop index
+month,numeric,pre_trip,Month 1-12
+is_monsoon,binary,pre_trip,Nov-Feb monsoon
+is_weekend,binary,pre_trip,Saturday trip
+rainfall_mm,numeric,pre_trip,Rain on trip date (forecast/observed)
+rain_category,categorical,pre_trip,none / light / moderate / heavy
+heavy_rain_flag,binary,pre_trip,Rain > 25 mm
+rain_lag1_mm,numeric,pre_trip,Rain previous day
+rain_3day_mm,numeric,pre_trip,Rain previous 3 days
+harvest_start_h,numeric,pre_trip,Harvest start hour
+departure_h,numeric,pre_trip,Departure hour
+pre_departure_wait_h,numeric,pre_trip,Departure - harvest start (h)
+departure_peak_flag,binary,pre_trip,Departs 12:00-16:00
+load_sequence,numeric,pre_trip,Truck order from block that day
+loads_from_block_day,numeric,pre_trip,Total loads from block that day
+mill_trips_day,numeric,pre_trip,Trips to the mill that day
+mill_tonnes_day,numeric,pre_trip,Tonnes to the mill that day
+mill_tonnes_per_weighbridge_day,numeric,pre_trip,Daily tonnes / weighbridges
+load_wait_min,numeric,on_arrival,Wait at block during loading
+travel_time_min,numeric,on_arrival,Actual travel time
+avg_speed_kmh,numeric,on_arrival,Actual average speed
+breakdown_flag,binary,on_arrival,Breakdown en route
+breakdown_delay_min,numeric,on_arrival,Breakdown delay
+arrival_h,numeric,on_arrival,Arrival hour at mill
+arrival_peak_flag,binary,on_arrival,Arrives 13:00-17:00
+mill_queue_min,numeric,on_arrival,Queue time at mill
+unload_min,numeric,on_arrival,Unloading time
+harvest_to_mill_hours,numeric,on_arrival,Harvest start to unload end
+delay_beyond_6h,numeric,on_arrival,Hours beyond 6 h
+queue_x_h2m,numeric,on_arrival,Queue x harvest-to-mill interaction
+total_delay_min,numeric,on_arrival,Load wait + queue + breakdown
