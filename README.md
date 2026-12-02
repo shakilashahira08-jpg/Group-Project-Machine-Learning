@@ -12,7 +12,7 @@ This project predicts the **free fatty acid (FFA) percentage** of fresh fruit bu
 | Nur Shakila Shahira binti Shamsuri | Team Leader |
 | Muhammad Hafiz bin Muhammad Helmi | Data Engineer |
 | *(name)* | Data Analyst |
-| *(name)* | Machine Learning Engineer |
+| *NOR ISKANDAR IMAN BIN NOORAZLIND* | Machine Learning Engineer |
 | *(name)* | System Developer |
 
 ## Dataset
