@@ -2,3 +2,9 @@ pandas
 numpy
 scikit-learn
 imbalanced-learn
+scipy
+xgboost
+shap
+matplotlib
+seaborn
+joblib

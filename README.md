@@ -42,6 +42,8 @@ FFB_Project/
 ├── 03_feature_engineering/      03_feature_engineering.ipynb -> ffb_features.csv,
 │                                feature_catalogue.csv, excluded_columns.csv
 ├── 04_pipeline/                 04_preprocessing_pipeline.ipynb -> train.csv, test.csv
+├── 05_modelling/                05_model_training.ipynb -> results/, figures/, models/
+│                                ML_methodology_and_results.md (report draft)
 ├── requirements.txt
 └── README.md
 ```
@@ -56,7 +58,8 @@ Each step reads the output of the previous step and saves its own output in its 
    ```
 2. Open the `FFB_Project` folder in VS Code (or upload it to Google Colab, keeping the folder structure).
 3. Run the notebooks **in order**, using *Run All* in each:
-   `01_cleaning` → `02_merging` → `03_feature_engineering` → `04_pipeline`
+   `01_cleaning` → `02_merging` → `03_feature_engineering` → `04_pipeline` → `05_modelling`
+   (Step 05 takes about 9 minutes on a laptop CPU; no GPU needed.)
 
 ## Data engineering pipeline
 
@@ -71,7 +74,39 @@ Each step reads the output of the previous step and saves its own output in its 
 
 ## Modelling and evaluation
 
-*(To be completed by the Machine Learning Engineer.)*
+Notebook: `05_modelling/05_model_training.ipynb`. Every model is a scikit-learn / imbalanced-learn pipeline (preprocessing + optional SMOTE + model), tuned with **GridSearchCV** (5-fold CV on the training set only) and evaluated **once** on the held-out test set.
+
+**FFA regression (`ffa_pct`)**: Linear Regression, Random Forest, XGBoost
+
+| Model | Features | Test R² | Test RMSE | Test MAE | Train time |
+|---|---|---|---|---|---|
+| Linear Regression | full (47) | 0.471 | 0.152 | 0.121 | 0.07 s |
+| Random Forest | full (47) | 0.464 | 0.153 | 0.122 | 79 s |
+| **XGBoost** (selected, lowest CV RMSE) | full (47) | 0.466 | 0.152 | 0.122 | 35 s |
+| **XGBoost** (selected) | pre-trip (34) | 0.455 | 0.154 | 0.123 | 0.9 s |
+
+* All models reach the noise ceiling of the data (R² ≈ 0.47); Linear Regression is as accurate as XGBoost at a fraction of the cost.
+* Pre-trip features alone give R² ≈ 0.455, so FFA can be estimated before dispatch.
+* Main drivers (SHAP + permutation importance): **rainfall / heavy rain** and **harvest-to-mill hours** (plus hours beyond 6 h).
+* Permutation test: p = 0.0099, so the model learns real signal.
+
+**Rejection classification (`batch_rejected_flag`)**: Logistic Regression, Random Forest, XGBoost, SVM
+
+* Class imbalance (0.35%, 1:288) is handled by testing SMOTE (inside the pipeline) and class weights as part of each grid search.
+* The best CV ROC-AUC is 0.553 (XGBoost + SMOTE). All models are at chance level (test PR-AUC 0.003–0.007 vs 0.0036 chance), and the permutation test gives p = 0.277 (not significant).
+* Always predicting "accepted" scores 99.6% accuracy with zero recall, so accuracy is not used to judge models.
+* Conclusion: rejection is **not predictable** from the available features, which is consistent with the dataset notes below.
+
+**Exported models** (for the Streamlit app, in `05_modelling/models/`)
+
+| File | Use |
+|---|---|
+| `ffa_model_pretrip.joblib` | Predicted FFA % before dispatch (34 inputs) |
+| `ffa_model_full.joblib` | Predicted FFA % on arrival (47 inputs) |
+| `rejection_model.joblib` | Rejection probability: **experimental**, not better than chance |
+| `model_metadata.json` | Input feature order, types, valid ranges and categories, metrics, library versions |
+
+Each joblib file is a complete pipeline: pass a one-row `pandas.DataFrame` with the columns in `feature_order` and call `.predict()` (FFA) or `.predict_proba()[:, 1]` (rejection).
 
 ## Deployment
 

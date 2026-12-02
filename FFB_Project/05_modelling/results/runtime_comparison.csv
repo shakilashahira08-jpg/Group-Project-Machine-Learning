@@ -1,0 +1,11 @@
+Task,Label,Train time (s),Predict time (s)
+FFA regression,Linear Regression (full),0.072,0.016
+FFA regression,Random Forest (full),81.317,0.12
+FFA regression,XGBoost (full),35.91,0.028
+FFA regression,Linear Regression (pre_trip),0.057,0.015
+FFA regression,Random Forest (pre_trip),7.02,0.118
+FFA regression,XGBoost (pre_trip),0.939,0.027
+Rejection classification,Logistic Regression,5.884,0.015
+Rejection classification,Random Forest,90.434,0.062
+Rejection classification,XGBoost,28.059,0.027
+Rejection classification,SVM,33.973,0.108
