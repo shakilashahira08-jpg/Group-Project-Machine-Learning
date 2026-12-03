@@ -1,0 +1,781 @@
+{
+  "created": "2026-12-03 00:57",
+  "trained_on": "04_pipeline/train.csv (7798 trips)",
+  "library_versions": {
+    "python": "3.14.10",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.4.1",
+    "imbalanced-learn": "0.14.2",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  },
+  "models": {
+    "ffa_model_pretrip.joblib": {
+      "algorithm": "XGBoost",
+      "target": "ffa_pct",
+      "output": "predicted FFA (%)",
+      "feature_order": [
+        "road_distance_km",
+        "road_surface",
+        "terrain",
+        "mill_id",
+        "truck_capacity_t",
+        "ffb_weight_t",
+        "load_utilisation_pct",
+        "truck_age_years",
+        "old_truck_flag",
+        "palm_age_years",
+        "palm_age_group",
+        "block_area_ha",
+        "block_harvest_t",
+        "mill_weighbridges",
+        "mill_capacity_t_per_hr",
+        "mill_capacity_per_weighbridge",
+        "season_index",
+        "month",
+        "is_monsoon",
+        "is_weekend",
+        "rainfall_mm",
+        "rain_category",
+        "heavy_rain_flag",
+        "rain_lag1_mm",
+        "rain_3day_mm",
+        "harvest_start_h",
+        "departure_h",
+        "pre_departure_wait_h",
+        "departure_peak_flag",
+        "load_sequence",
+        "loads_from_block_day",
+        "mill_trips_day",
+        "mill_tonnes_day",
+        "mill_tonnes_per_weighbridge_day"
+      ],
+      "inputs": {
+        "road_distance_km": {
+          "type": "number",
+          "min": 3.9,
+          "median": 25.2,
+          "max": 63.3,
+          "description": "Road distance block to mill"
+        },
+        "road_surface": {
+          "type": "categorical",
+          "options": [
+            "earth",
+            "gravel",
+            "paved"
+          ],
+          "description": "paved / gravel / earth"
+        },
+        "terrain": {
+          "type": "categorical",
+          "options": [
+            "flat",
+            "hilly",
+            "undulating"
+          ],
+          "description": "flat / undulating / hilly"
+        },
+        "mill_id": {
+          "type": "categorical",
+          "options": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05"
+          ],
+          "description": "Destination mill"
+        },
+        "truck_capacity_t": {
+          "type": "number",
+          "min": 7.0,
+          "median": 10.0,
+          "max": 12.0,
+          "description": "Truck capacity (t)"
+        },
+        "ffb_weight_t": {
+          "type": "number",
+          "min": 0.5,
+          "median": 8.52,
+          "max": 12.0,
+          "description": "Load weight (t)"
+        },
+        "load_utilisation_pct": {
+          "type": "number",
+          "min": 4.2,
+          "median": 90.9,
+          "max": 100.0,
+          "description": "Load / capacity x 100"
+        },
+        "truck_age_years": {
+          "type": "number",
+          "min": 1.0,
+          "median": 8.0,
+          "max": 14.0,
+          "description": "Truck age"
+        },
+        "old_truck_flag": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "description": "Truck age >= 10 years"
+        },
+        "palm_age_years": {
+          "type": "number",
+          "min": 3.0,
+          "median": 13.0,
+          "max": 25.0,
+          "description": "Palm age of block"
+        },
+        "palm_age_group": {
+          "type": "categorical",
+          "options": [
+            "old (>18)",
+            "prime (8-18)",
+            "young (<8)"
+          ],
+          "description": "young / prime / old"
+        },
+        "block_area_ha": {
+          "type": "number",
+          "min": 26.3,
+          "median": 88.0,
+          "max": 117.3,
+          "description": "Block area"
+        },
+        "block_harvest_t": {
+          "type": "number",
+          "min": 2.25,
+          "median": 48.23,
+          "max": 130.48,
+          "description": "Tonnes harvested by block that day"
+        },
+        "mill_weighbridges": {
+          "type": "number",
+          "min": 1.0,
+          "median": 2.0,
+          "max": 2.0,
+          "description": "Weighbridges at mill"
+        },
+        "mill_capacity_t_per_hr": {
+          "type": "number",
+          "min": 30.0,
+          "median": 45.0,
+          "max": 60.0,
+          "description": "Mill processing capacity"
+        },
+        "mill_capacity_per_weighbridge": {
+          "type": "number",
+          "min": 22.5,
+          "median": 30.0,
+          "max": 30.0,
+          "description": "Capacity / weighbridges"
+        },
+        "season_index": {
+          "type": "number",
+          "min": 0.7,
+          "median": 1.088,
+          "max": 1.3,
+          "description": "Seasonal crop index"
+        },
+        "month": {
+          "type": "number",
+          "min": 1.0,
+          "median": 8.0,
+          "max": 12.0,
+          "description": "Month 1-12"
+        },
+        "is_monsoon": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "description": "Nov-Feb monsoon"
+        },
+        "is_weekend": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "description": "Saturday trip"
+        },
+        "rainfall_mm": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 79.9,
+          "description": "Rain on trip date (forecast/observed)"
+        },
+        "rain_category": {
+          "type": "categorical",
+          "options": [
+            "heavy",
+            "light",
+            "moderate",
+            "none"
+          ],
+          "description": "none / light / moderate / heavy"
+        },
+        "heavy_rain_flag": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "description": "Rain > 25 mm"
+        },
+        "rain_lag1_mm": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 100.7,
+          "description": "Rain previous day"
+        },
+        "rain_3day_mm": {
+          "type": "number",
+          "min": 0.0,
+          "median": 29.600000000000016,
+          "max": 170.20000000000002,
+          "description": "Rain previous 3 days"
+        },
+        "harvest_start_h": {
+          "type": "number",
+          "min": 7.0,
+          "median": 8.983333333333333,
+          "max": 10.983333333333333,
+          "description": "Harvest start hour"
+        },
+        "departure_h": {
+          "type": "number",
+          "min": 9.566666666666666,
+          "median": 14.233333333333333,
+          "max": 22.616666666666667,
+          "description": "Departure hour"
+        },
+        "pre_departure_wait_h": {
+          "type": "number",
+          "min": 2.416666666666668,
+          "median": 5.116666666666665,
+          "max": 13.783333333333331,
+          "description": "Departure - harvest start (h)"
+        },
+        "departure_peak_flag": {
+          "type": "number",
+          "min": 0.0,
+          "median": 1.0,
+          "max": 1.0,
+          "description": "Departs 12:00-16:00"
+        },
+        "load_sequence": {
+          "type": "number",
+          "min": 1.0,
+          "median": 3.0,
+          "max": 16.0,
+          "description": "Truck order from block that day"
+        },
+        "loads_from_block_day": {
+          "type": "number",
+          "min": 1.0,
+          "median": 6.0,
+          "max": 16.0,
+          "description": "Total loads from block that day"
+        },
+        "mill_trips_day": {
+          "type": "number",
+          "min": 1.0,
+          "median": 13.0,
+          "max": 40.0,
+          "description": "Trips to the mill that day"
+        },
+        "mill_tonnes_day": {
+          "type": "number",
+          "min": 4.31,
+          "median": 97.71,
+          "max": 312.96,
+          "description": "Tonnes to the mill that day"
+        },
+        "mill_tonnes_per_weighbridge_day": {
+          "type": "number",
+          "min": 2.95,
+          "median": 56.315,
+          "max": 201.81,
+          "description": "Daily tonnes / weighbridges"
+        }
+      },
+      "metrics": {
+        "CV RMSE": 0.1522,
+        "MAE": 0.123,
+        "RMSE": 0.1537,
+        "R2": 0.4554
+      }
+    },
+    "ffa_model_full.joblib": {
+      "algorithm": "XGBoost",
+      "target": "ffa_pct",
+      "output": "predicted FFA (%)",
+      "feature_order": [
+        "road_distance_km",
+        "road_surface",
+        "terrain",
+        "mill_id",
+        "truck_capacity_t",
+        "ffb_weight_t",
+        "load_utilisation_pct",
+        "truck_age_years",
+        "old_truck_flag",
+        "palm_age_years",
+        "palm_age_group",
+        "block_area_ha",
+        "block_harvest_t",
+        "mill_weighbridges",
+        "mill_capacity_t_per_hr",
+        "mill_capacity_per_weighbridge",
+        "season_index",
+        "month",
+        "is_monsoon",
+        "is_weekend",
+        "rainfall_mm",
+        "rain_category",
+        "heavy_rain_flag",
+        "rain_lag1_mm",
+        "rain_3day_mm",
+        "harvest_start_h",
+        "departure_h",
+        "pre_departure_wait_h",
+        "departure_peak_flag",
+        "load_sequence",
+        "loads_from_block_day",
+        "mill_trips_day",
+        "mill_tonnes_day",
+        "mill_tonnes_per_weighbridge_day",
+        "load_wait_min",
+        "travel_time_min",
+        "avg_speed_kmh",
+        "breakdown_flag",
+        "breakdown_delay_min",
+        "arrival_h",
+        "arrival_peak_flag",
+        "mill_queue_min",
+        "unload_min",
+        "harvest_to_mill_hours",
+        "delay_beyond_6h",
+        "queue_x_h2m",
+        "total_delay_min"
+      ],
+      "inputs": {
+        "road_distance_km": {
+          "type": "number",
+          "min": 3.9,
+          "median": 25.2,
+          "max": 63.3,
+          "description": "Road distance block to mill"
+        },
+        "road_surface": {
+          "type": "categorical",
+          "options": [
+            "earth",
+            "gravel",
+            "paved"
+          ],
+          "description": "paved / gravel / earth"
+        },
+        "terrain": {
+          "type": "categorical",
+          "options": [
+            "flat",
+            "hilly",
+            "undulating"
+          ],
+          "description": "flat / undulating / hilly"
+        },
+        "mill_id": {
+          "type": "categorical",
+          "options": [
+            "M01",
+            "M02",
+            "M03",
+            "M04",
+            "M05"
+          ],
+          "description": "Destination mill"
+        },
+        "truck_capacity_t": {
+          "type": "number",
+          "min": 7.0,
+          "median": 10.0,
+          "max": 12.0,
+          "description": "Truck capacity (t)"
+        },
+        "ffb_weight_t": {
+          "type": "number",
+          "min": 0.5,
+          "median": 8.52,
+          "max": 12.0,
+          "description": "Load weight (t)"
+        },
+        "load_utilisation_pct": {
+          "type": "number",
+          "min": 4.2,
+          "median": 90.9,
+          "max": 100.0,
+          "description": "Load / capacity x 100"
+        },
+        "truck_age_years": {
+          "type": "number",
+          "min": 1.0,
+          "median": 8.0,
+          "max": 14.0,
+          "description": "Truck age"
+        },
+        "old_truck_flag": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "description": "Truck age >= 10 years"
+        },
+        "palm_age_years": {
+          "type": "number",
+          "min": 3.0,
+          "median": 13.0,
+          "max": 25.0,
+          "description": "Palm age of block"
+        },
+        "palm_age_group": {
+          "type": "categorical",
+          "options": [
+            "old (>18)",
+            "prime (8-18)",
+            "young (<8)"
+          ],
+          "description": "young / prime / old"
+        },
+        "block_area_ha": {
+          "type": "number",
+          "min": 26.3,
+          "median": 88.0,
+          "max": 117.3,
+          "description": "Block area"
+        },
+        "block_harvest_t": {
+          "type": "number",
+          "min": 2.25,
+          "median": 48.23,
+          "max": 130.48,
+          "description": "Tonnes harvested by block that day"
+        },
+        "mill_weighbridges": {
+          "type": "number",
+          "min": 1.0,
+          "median": 2.0,
+          "max": 2.0,
+          "description": "Weighbridges at mill"
+        },
+        "mill_capacity_t_per_hr": {
+          "type": "number",
+          "min": 30.0,
+          "median": 45.0,
+          "max": 60.0,
+          "description": "Mill processing capacity"
+        },
+        "mill_capacity_per_weighbridge": {
+          "type": "number",
+          "min": 22.5,
+          "median": 30.0,
+          "max": 30.0,
+          "description": "Capacity / weighbridges"
+        },
+        "season_index": {
+          "type": "number",
+          "min": 0.7,
+          "median": 1.088,
+          "max": 1.3,
+          "description": "Seasonal crop index"
+        },
+        "month": {
+          "type": "number",
+          "min": 1.0,
+          "median": 8.0,
+          "max": 12.0,
+          "description": "Month 1-12"
+        },
+        "is_monsoon": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "description": "Nov-Feb monsoon"
+        },
+        "is_weekend": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "description": "Saturday trip"
+        },
+        "rainfall_mm": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 79.9,
+          "description": "Rain on trip date (forecast/observed)"
+        },
+        "rain_category": {
+          "type": "categorical",
+          "options": [
+            "heavy",
+            "light",
+            "moderate",
+            "none"
+          ],
+          "description": "none / light / moderate / heavy"
+        },
+        "heavy_rain_flag": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "description": "Rain > 25 mm"
+        },
+        "rain_lag1_mm": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 100.7,
+          "description": "Rain previous day"
+        },
+        "rain_3day_mm": {
+          "type": "number",
+          "min": 0.0,
+          "median": 29.600000000000016,
+          "max": 170.20000000000002,
+          "description": "Rain previous 3 days"
+        },
+        "harvest_start_h": {
+          "type": "number",
+          "min": 7.0,
+          "median": 8.983333333333333,
+          "max": 10.983333333333333,
+          "description": "Harvest start hour"
+        },
+        "departure_h": {
+          "type": "number",
+          "min": 9.566666666666666,
+          "median": 14.233333333333333,
+          "max": 22.616666666666667,
+          "description": "Departure hour"
+        },
+        "pre_departure_wait_h": {
+          "type": "number",
+          "min": 2.416666666666668,
+          "median": 5.116666666666665,
+          "max": 13.783333333333331,
+          "description": "Departure - harvest start (h)"
+        },
+        "departure_peak_flag": {
+          "type": "number",
+          "min": 0.0,
+          "median": 1.0,
+          "max": 1.0,
+          "description": "Departs 12:00-16:00"
+        },
+        "load_sequence": {
+          "type": "number",
+          "min": 1.0,
+          "median": 3.0,
+          "max": 16.0,
+          "description": "Truck order from block that day"
+        },
+        "loads_from_block_day": {
+          "type": "number",
+          "min": 1.0,
+          "median": 6.0,
+          "max": 16.0,
+          "description": "Total loads from block that day"
+        },
+        "mill_trips_day": {
+          "type": "number",
+          "min": 1.0,
+          "median": 13.0,
+          "max": 40.0,
+          "description": "Trips to the mill that day"
+        },
+        "mill_tonnes_day": {
+          "type": "number",
+          "min": 4.31,
+          "median": 97.71,
+          "max": 312.96,
+          "description": "Tonnes to the mill that day"
+        },
+        "mill_tonnes_per_weighbridge_day": {
+          "type": "number",
+          "min": 2.95,
+          "median": 56.315,
+          "max": 201.81,
+          "description": "Daily tonnes / weighbridges"
+        },
+        "load_wait_min": {
+          "type": "number",
+          "min": 0.0,
+          "median": 21.4,
+          "max": 81.1,
+          "description": "Wait at block during loading"
+        },
+        "travel_time_min": {
+          "type": "number",
+          "min": 9.2,
+          "median": 57.7,
+          "max": 306.2,
+          "description": "Actual travel time"
+        },
+        "avg_speed_kmh": {
+          "type": "number",
+          "min": 11.0,
+          "median": 25.6,
+          "max": 45.8,
+          "description": "Actual average speed"
+        },
+        "breakdown_flag": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 1.0,
+          "description": "Breakdown en route"
+        },
+        "breakdown_delay_min": {
+          "type": "number",
+          "min": 0.0,
+          "median": 0.0,
+          "max": 179.0,
+          "description": "Breakdown delay"
+        },
+        "arrival_h": {
+          "type": "number",
+          "min": 10.083333333333334,
+          "median": 15.416666666666666,
+          "max": 24.05,
+          "description": "Arrival hour at mill"
+        },
+        "arrival_peak_flag": {
+          "type": "number",
+          "min": 0.0,
+          "median": 1.0,
+          "max": 1.0,
+          "description": "Arrives 13:00-17:00"
+        },
+        "mill_queue_min": {
+          "type": "number",
+          "min": 0.2,
+          "median": 21.6,
+          "max": 271.8,
+          "description": "Queue time at mill"
+        },
+        "unload_min": {
+          "type": "number",
+          "min": 5.0,
+          "median": 15.5,
+          "max": 29.0,
+          "description": "Unloading time"
+        },
+        "harvest_to_mill_hours": {
+          "type": "number",
+          "min": 3.18,
+          "median": 7.11,
+          "max": 14.62,
+          "description": "Harvest start to unload end"
+        },
+        "delay_beyond_6h": {
+          "type": "number",
+          "min": 0.0,
+          "median": 1.1100000000000003,
+          "max": 8.62,
+          "description": "Hours beyond 6 h"
+        },
+        "queue_x_h2m": {
+          "type": "number",
+          "min": 1.116,
+          "median": 151.709,
+          "max": 2869.728,
+          "description": "Queue x harvest-to-mill interaction"
+        },
+        "total_delay_min": {
+          "type": "number",
+          "min": 1.3,
+          "median": 45.3,
+          "max": 296.9,
+          "description": "Load wait + queue + breakdown"
+        }
+      },
+      "metrics": {
+        "CV RMSE": 0.15,
+        "MAE": 0.1215,
+        "RMSE": 0.1523,
+        "R2": 0.4658
+      }
+    },
+    "rejection_model.joblib": {
+      "algorithm": "XGBoost",
+      "target": "batch_rejected_flag",
+      "output": "probability of rejection = predict_proba(X)[:, 1]",
+      "feature_order": [
+        "road_distance_km",
+        "road_surface",
+        "terrain",
+        "mill_id",
+        "truck_capacity_t",
+        "ffb_weight_t",
+        "load_utilisation_pct",
+        "truck_age_years",
+        "old_truck_flag",
+        "palm_age_years",
+        "palm_age_group",
+        "block_area_ha",
+        "block_harvest_t",
+        "mill_weighbridges",
+        "mill_capacity_t_per_hr",
+        "mill_capacity_per_weighbridge",
+        "season_index",
+        "month",
+        "is_monsoon",
+        "is_weekend",
+        "rainfall_mm",
+        "rain_category",
+        "heavy_rain_flag",
+        "rain_lag1_mm",
+        "rain_3day_mm",
+        "harvest_start_h",
+        "departure_h",
+        "pre_departure_wait_h",
+        "departure_peak_flag",
+        "load_sequence",
+        "loads_from_block_day",
+        "mill_trips_day",
+        "mill_tonnes_day",
+        "mill_tonnes_per_weighbridge_day",
+        "load_wait_min",
+        "travel_time_min",
+        "avg_speed_kmh",
+        "breakdown_flag",
+        "breakdown_delay_min",
+        "arrival_h",
+        "arrival_peak_flag",
+        "mill_queue_min",
+        "unload_min",
+        "harvest_to_mill_hours",
+        "delay_beyond_6h",
+        "queue_x_h2m",
+        "total_delay_min"
+      ],
+      "decision_threshold": 0.5,
+      "base_rejection_rate": 0.00346,
+      "metrics": {
+        "CV ROC-AUC": 0.5526,
+        "test ROC-AUC": 0.6768,
+        "test PR-AUC": 0.0069,
+        "permutation test p-value": 0.2772
+      },
+      "caveat": "Rejections in this dataset are random: this model is not better than chance. Show it as experimental, next to the base rejection rate."
+    }
+  }
+}

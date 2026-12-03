@@ -1,0 +1,7 @@
+Model,Feature set,CV RMSE,MAE,RMSE,R2,Train time (s),Predict time (s)
+Linear Regression,full,0.1501,0.1209,0.1516,0.4706,0.0718,0.0158
+Random Forest,full,0.1503,0.1217,0.1525,0.4638,81.3174,0.1203
+XGBoost,full,0.15,0.1215,0.1523,0.4658,35.9102,0.0283
+Linear Regression,pre_trip,0.1523,0.1231,0.1541,0.4531,0.0566,0.0148
+Random Forest,pre_trip,0.1525,0.1229,0.1536,0.4561,7.0201,0.1179
+XGBoost,pre_trip,0.1522,0.123,0.1537,0.4554,0.9391,0.0266

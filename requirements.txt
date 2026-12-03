@@ -1,4 +1,10 @@
 pandas
 numpy
-scikit-learn
-imbalanced-learn
+scikit-learn==1.9.0
+imbalanced-learn==0.14.2
+scipy
+xgboost==3.4.1
+shap
+matplotlib
+seaborn
+joblib
